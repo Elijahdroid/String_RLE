@@ -28,17 +28,26 @@ def decompress(com):
     decom = ""
     if com == "":
         return ""
-    if length == 1:
-        return decom
-    if length == 2:
+    elif length == 1:
+        return com
+    else:
         for i in range(length):
-            if com[i].isalpha() & com[i+1].isdigit():
-                decom += com[i]*int(com[i+1])
-            if com[i].isalpha() & com[i+1].isalpha():
-                decom += decom[i]
-            if
+            if i != length - 1:
+                if com[i].isalpha() & com[i+1].isdigit():
+                    decom += com[i]*int(com[i+1])
+                elif com[i].isalpha() & com[i+1].isalpha():
+                    decom += com[i]
+                elif com[i].isdigit():
+                    pass
+                elif com[i] == length - 1:
+                    decom += com[i]
+            else:
+                if com[i].isalpha():
+                    decom += com[i]
+        return decom
 
 
 
 
 print((decompress("a3b2cd4e8f2g")))
+print(compress("aaabcccddddeffffggggggg"))
